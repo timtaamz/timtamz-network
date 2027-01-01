@@ -2,10 +2,33 @@
   "framework": null,
   "buildCommand": null,
   "outputDirectory": ".",
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }],
-  "headers": [
-    { "source": "/(.*)\\.(js|css|png|webp|ico|woff2|ttf)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
-    { "source": "/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }] }
+  "rewrites": [
+    {
+      "source": "/((?!networks/|faucets/|learn/|robots.txt|sitemap.xml|og.png|favicon.ico|.*\\.(js|css|png|webp|ico|woff2|ttf|txt|xml)$).*)",
+      "destination": "/index.html"
+    }
   ],
-  "git": { "deploymentEnabled": false }
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)\\.(js|css|png|webp|ico|woff2|ttf)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ],
+  "git": {
+    "deploymentEnabled": false
+  }
 }
