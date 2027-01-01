@@ -1,4 +1,4 @@
-<img src="./assets/notebook.svg" width="100%" alt="Timtamz — Trying things. Breaking things. Learning things." />
+<img src="./assets/notebook.svg?v=2" width="100%" alt="Timtamz — Trying things. Breaking things. Learning things." />
 
 # Timtamz Network Guide
 
