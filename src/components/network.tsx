@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import records from "./networks.json";
+import records from "../data/networks.json";
 
 export const nets = records;
 type Network = (typeof nets)[number];
