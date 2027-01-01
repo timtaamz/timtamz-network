@@ -4,7 +4,7 @@
   "outputDirectory": ".",
   "rewrites": [
     {
-      "source": "/((?!networks/|faucets/|learn/|robots.txt|sitemap.xml|og.png|favicon.ico|.*\\.(js|css|png|webp|ico|woff2|ttf|txt|xml)$).*)",
+      "source": "/(.*)",
       "destination": "/index.html"
     }
   ],
