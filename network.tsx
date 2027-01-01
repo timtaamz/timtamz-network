@@ -69,11 +69,13 @@ function FaucetCards({ network: n }: {network: Network}) {
 export function Faucets() {
   return <article>
     <p>Test assets are for practice only. “Free with conditions” means the provider advertises a zero claim price but has eligibility or verification requirements. Do not pay upfront or share secrets. No wallet connection, signature, or claim is performed by this guide. Unpublished conditions are marked explicitly.</p>
+    <div className="faucet-groups">
     {nets.filter(n => n.type === "Testnet").map(n => <section key={n.id} data-faucet-chain={n.id}>
       <h2><a href={"/" + n.id + "/"}>{n.name}</a> · Test {n.currency.replace(/^tBNB$/, "BNB")}</h2>
       <FaucetCards network={n} />
       <p><a href={n.source} rel="noopener noreferrer">Network documentation</a></p>
     </section>)}
+    </div>
   </article>;
 }
 export function Directory({ detail = -1, s, save }) {
