@@ -19,23 +19,71 @@ with sync_playwright() as pw:
         p.wait_for_timeout(100)
     def click(x): p.get_by_role('button',name=x,exact=True).first.click()
     def has(x): p.get_by_text(x,exact=False).first.wait_for()
-    for width,height,file in [(1440,960,'desktop'),(390,844,'mobile')]:
+    def assert_layout(width):
+        geometry=p.evaluate("""() => {
+          const viewport=document.documentElement.clientWidth;
+          const box=(selector)=>{
+            const el=document.querySelector(selector);
+            if (!el || !el.getClientRects().length) return null;
+            const r=el.getBoundingClientRect(), css=getComputedStyle(el);
+            return {x:r.x,width:r.width,left:parseFloat(css.paddingLeft),right:parseFloat(css.paddingRight)};
+          };
+          return {viewport,innerWidth,scrollWidth:document.documentElement.scrollWidth,
+            main:box('main'),header:box('header'),bar:box('.bar'),nav:box('nav'),
+            crumb:box('.crumb'),hero:box('.hero'),article:box('article'),
+            networks:box('.network-groups'),faucets:box('.faucet-groups')};
+        }""")
+        assert geometry['innerWidth']==width, geometry
+        assert geometry['scrollWidth']==geometry['viewport'],geometry
+        viewport=geometry['viewport']
+        gutter=16 if width<=720 else min(32,max(24,width*.015))
+        for key in ['main','header','bar','nav']:
+            box=geometry[key]
+            if box is None: continue
+            assert abs(box['width']-viewport)<=1 and abs(box['x'])<=1,(key,geometry)
+            if key!='header':
+                assert abs(box['left']-gutter)<=1 and abs(box['right']-gutter)<=1,(key,geometry)
+        for key in ['crumb','hero','article','networks','faucets']:
+            box=geometry[key]
+            if box is None: continue
+            assert abs(box['width']-(viewport-2*gutter))<=1 and abs(box['x']-gutter)<=1,(key,geometry)
+        return geometry
+    for width,height,file in [(2560,1080,'desktop'),(1920,1080,None),(390,844,'mobile')]:
         p.set_viewport_size(dict(width=width,height=height))
         go()
         assert p.title()=='Timtamz • Network Guide'
         assert p.evaluate("""async()=> {const imgs=Array.from(document.querySelectorAll('link[rel*=icon]'));return imgs.length===3 && (await Promise.all(imgs.map(async l=>{let i=new Image();i.src=l.href;await i.decode();return i.width===parseInt(l.sizes.value)}))).every(Boolean)}""")
-        if os.getenv('PREVIEW'): p.screenshot(path='docs/'+file+'.png',full_page=False)
+        geometry=assert_layout(width)
+        print(f"Home {width}px: {json.dumps(geometry)}")
+        if os.getenv('PREVIEW') and file: p.screenshot(path='docs/'+file+'.png',full_page=False)
     click('Menu')
     assert p.locator('nav').is_visible()
+    assert_layout(390)
     paths=list(Path('out').rglob('index.html'))
     paths=[x for x in paths if x.parent.name!='404']
     assert len(paths)==36
-    for path in paths:
-        go(path.relative_to('out').as_posix().replace('index.html',''))
-        assert p.evaluate("document.documentElement.scrollWidth<=innerWidth"),path
-        for href in p.locator('a').evaluate_all('items=>items.map(a=>a.getAttribute("href"))'):
-            if href.startswith('/'): assert (Path('out')/href[1:].split('?')[0].split('#')[0]/'index.html').exists(),href
-    print('36 routes, internal links, phone widths, title and icons passed')
+    for width,height in [(2560,1080),(1920,1080),(390,844)]:
+        p.set_viewport_size(dict(width=width,height=height))
+        for path in paths:
+            go(path.relative_to('out').as_posix().replace('index.html',''))
+            assert_layout(width)
+            if width==390:
+                for href in p.locator('a').evaluate_all('items=>items.map(a=>a.getAttribute("href"))'):
+                    if href.startswith('/'): assert (Path('out')/href[1:].split('?')[0].split('#')[0]/'index.html').exists(),href
+        for route,selector,min_cols in [('learn/','.gridder',5),('networks/','.network-groups',2),('faucets/','.faucet-groups',3)]:
+            go(route)
+            geometry=assert_layout(width)
+            columns=p.locator(selector).first.evaluate("el=>getComputedStyle(el).gridTemplateColumns.split(' ').length")
+            assert columns==1 if width==390 else columns>=min_cols,(route,width,columns)
+            print(f"{route} {width}px: {columns} columns; {json.dumps(geometry)}")
+        go('networks/')
+        for mode in ['Compare','Table']:
+            click(mode)
+            assert_layout(width)
+        if width==390:
+            table=p.locator('.network-table-wrap').evaluate("el=>({client:el.clientWidth,scroll:el.scrollWidth})")
+            assert table['scroll']>table['client'],table
+    print('36 routes at 3 viewport sizes, directory modes, grids, internal links, title and icons passed')
     go('networks/')
     records=json.loads(Path('networks.json').read_text())
     ids=[n['id'] for n in records]
@@ -80,7 +128,7 @@ with sync_playwright() as pw:
     has('Free with conditions')
     go('networks/')
     if os.getenv('PREVIEW'):
-        for width,height,file in [(1440,960,'directory-desktop'),(390,844,'directory-mobile')]:
+        for width,height,file in [(2560,1080,'directory-desktop'),(390,844,'directory-mobile')]:
             p.set_viewport_size(dict(width=width,height=height))
             go('networks/')
             p.screenshot(path='docs/'+file+'.png',full_page=False)
