@@ -1,7 +1,7 @@
 import Head from "next/head";
 import { useState, useEffect } from "react";
-import { lessons, terms, security, funds } from "../lessons";
-import { Directory, nets, toggle } from "../network";
+import { lessons, terms, security } from "../lessons";
+import { Directory, Faucets, nets, toggle } from "../network";
 import { Lab, labs } from "../labs";
 const nav = {
   "": "Home",
@@ -38,7 +38,7 @@ const levels = ["Beginner", "Explorer", "Builder"],
     "Use a separate wallet for experiments.",
   ];
 const initial = {
-  version: 1,
+  version: 2,
   level: 0,
   scores: Array(10).fill(-1),
   goals: "",
@@ -55,7 +55,7 @@ function valid(s) {
   return (
     s &&
     Object.keys(initial).length === Object.keys(s).length &&
-    s.version === 1 &&
+    [1, 2].includes(s.version) &&
     [0, 1, 2].includes(s.level) &&
     typeof s.passed === "boolean" &&
     ["goals", "notes", "evidence"].every(
@@ -69,9 +69,12 @@ function valid(s) {
       (k, i) =>
         Array.isArray(s[k]) &&
         new Set(s[k]).size === s[k].length &&
-        s[k].every((v) => Number.isInteger(v) && v >= 0 && v < [2, 6, 4][i]),
+        s[k].every((v) => Number.isInteger(v) && (i === 0 && s.version === 2 ? nets.some(n => n.id === v) : v >= 0 && v < [2, 6, 4][i])),
     )
   );
+}
+function migrate(s) {
+  return s.version === 1 ? { ...s, version: 2, stars: s.stars.map(i => [8453, 84532][i]) } : s;
 }
 function download(name, data, type) {
   let a = document.createElement("a");
@@ -111,8 +114,10 @@ export default function Guide({ page }) {
       if (raw) {
         let data = JSON.parse(raw);
         if (!valid(data)) throw Error();
-        S(data);
-        E(data.evidence);
+        const migrated = migrate(data);
+        S(migrated);
+        E(migrated.evidence);
+        if (data.version === 1) localStorage.setItem("tim-guide", JSON.stringify(migrated));
       }
     } catch {
       M("Local data unavailable or invalid. Export a backup before leaving.");
@@ -130,7 +135,7 @@ export default function Guide({ page }) {
   }
   let idx = Number(page.split("-")[1]) - 1,
     l = lessons[idx],
-    network = nets.findIndex((n) => String(n.id) === page),
+    network = nets.find((n) => String(n.id) === page)?.id ?? -1,
     title = titles[page],
     done = s.scores.filter((v) => v === 1).length,
     count = s.steps.length + Number(s.passed),
@@ -403,7 +408,7 @@ export default function Guide({ page }) {
                 [4, 6, 9],
               ][s.level],
             )}
-            <h2>Explore verified networks</h2>
+            <h2>Explore network configurations</h2>
             <Directory s={s} save={save} />
           </>
         ) : (
@@ -502,7 +507,7 @@ export default function Guide({ page }) {
         )}
         {(page === "networks" || network >= 0) && (
           <>
-            <a href="/passport/">Testnet Passport →</a>
+            <a href="/passport/">Base Sepolia Passport →</a>
             <Directory detail={network} s={s} save={save} />
           </>
         )}
@@ -562,33 +567,7 @@ export default function Guide({ page }) {
             </p>
           </article>
         )}
-        {page === "faucets" && (
-          <article>
-            <h2>Base Sepolia · Test ETH</h2>
-            <p>
-              Testing only. Treat these tokens as practice supplies, never as
-              investments. No automated claims.
-            </p>
-            <section>
-              <strong>Verified information · 1 January 2027</strong>
-              <p>
-                <a href="https://www.alchemy.com/faucets/base-sepolia">
-                  Alchemy faucet
-                </a>{" "}
-                · 0.1 test ETH per eligible address every 24 hours. No Alchemy
-                login required. <a href={funds}>Base documentation</a> reports a
-                minimum of 0.001 mainnet ETH, sufficient history and a low test
-                balance. Provider checks can change. Skip the claim if
-                ineligible.
-              </p>
-              Claim availability · Unable to verify. Documentation reviewed, no
-              claim attempted.
-            </section>
-            Verified information means published rules. Not recently checked
-            means an aging review. Unable to verify means insufficient evidence.
-            Discontinued requires an official retirement notice.
-          </article>
-        )}
+        {page === "faucets" && <Faucets />}
         {page === "safety" && (
           <article>
             <h2>Before a mint</h2>
@@ -671,9 +650,9 @@ export default function Guide({ page }) {
               <section>
                 <h2>Bookmarks</h2>
                 {s.stars.length
-                  ? s.stars.map((i) => (
-                      <p key={i}>
-                        <a href={"/" + nets[i].id + "/"}>{nets[i].name}</a>
+                  ? s.stars.map((id) => (
+                      <p key={id}>
+                        <a href={"/" + id + "/"}>{nets.find(n => n.id === id)?.name}</a>
                       </p>
                     ))
                   : "No saved networks."}
@@ -735,8 +714,9 @@ export default function Guide({ page }) {
                       if (f.size > 150000) throw Error();
                       let d = JSON.parse(await f.text());
                       if (!valid(d)) throw Error();
-                      save(d);
-                      E(d.evidence);
+                      const migrated = migrate(d);
+                      save(migrated);
+                      E(migrated.evidence);
                       H("Progress restored.");
                     } catch {
                       H("Invalid backup. Nothing changed.");

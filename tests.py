@@ -24,34 +24,67 @@ with sync_playwright() as pw:
         go()
         assert p.title()=='Timtamz • Network Guide'
         assert p.evaluate("""async()=> {const imgs=Array.from(document.querySelectorAll('link[rel*=icon]'));return imgs.length===3 && (await Promise.all(imgs.map(async l=>{let i=new Image();i.src=l.href;await i.decode();return i.width===parseInt(l.sizes.value)}))).every(Boolean)}""")
-        if os.getenv('PREVIEW'): p.screenshot(path='docs/'+file+'.png',full_page=True)
+        if os.getenv('PREVIEW'): p.screenshot(path='docs/'+file+'.png',full_page=False)
     click('Menu')
     assert p.locator('nav').is_visible()
     paths=list(Path('out').rglob('index.html'))
     paths=[x for x in paths if x.parent.name!='404']
-    assert len(paths)==21
+    assert len(paths)==36
     for path in paths:
         go(path.relative_to('out').as_posix().replace('index.html',''))
         assert p.evaluate("document.documentElement.scrollWidth<=innerWidth"),path
         for href in p.locator('a').evaluate_all('items=>items.map(a=>a.getAttribute("href"))'):
             if href.startswith('/'): assert (Path('out')/href[1:].split('?')[0].split('#')[0]/'index.html').exists(),href
-    print('21 routes, internal links, phone widths, title and icons passed')
+    print('36 routes, internal links, phone widths, title and icons passed')
     go('networks/')
+    records=json.loads(Path('networks.json').read_text())
+    ids=[n['id'] for n in records]
+    assert ids==[1,11155111,8453,84532,42161,421614,10,11155420,137,80002,56,97,43114,43113,59144,59141,91342]
+    assert p.locator('.network-card').count()==17
+    assert p.locator('[data-ecosystem]').count()==9
     p.get_by_label('Find network').fill('84532')
-    assert p.locator('main section').count()==1
+    assert p.locator('.network-card').count()==1
     p.get_by_label('Find network').fill('')
-    p.locator('select').select_option('Layer 1')
-    has('No matching')
+    p.get_by_label('Filter',exact=True).select_option('Layer 1')
+    assert p.locator('.network-card').count()==8
+    p.get_by_label('Filter',exact=True).select_option('Layer 2')
+    assert p.locator('.network-card').count()==9
+    click('Testnet Only')
+    assert p.locator('.network-card').count()==9
+    click('Testnet Only')
     click('Compare')
+    assert p.locator('.compare section').count()==17
+    p.get_by_label('Find network').fill('Base')
     assert p.locator('.compare section').count()==2
-    click('Copy')
+    p.get_by_role('button',name='Copy Chain ID for Base Mainnet').click()
     assert p.evaluate('navigator.clipboard.readText()')=='8453'
     click('☆ Bookmark')
     p.reload()
     has('★ Bookmarked')
     click('Table')
-    p.locator('select').select_option('Testnet')
-    assert p.locator('tbody tr').count()==1
+    p.get_by_label('Filter',exact=True).select_option('Testnet')
+    assert p.locator('tbody tr[data-chain-id]').count()==9
+    # Validate the v1 Base-only index migration without confusing index 1 with Ethereum ID 1.
+    p.evaluate("""localStorage.setItem('tim-guide',JSON.stringify({...JSON.parse(localStorage.getItem('tim-guide')),version:1,stars:[0,1]}))""")
+    go('notebook/')
+    assert p.evaluate("JSON.parse(localStorage.getItem('tim-guide')).version")==2
+    assert p.evaluate("JSON.parse(localStorage.getItem('tim-guide')).stars")==[8453,84532]
+    assert p.get_by_role('link',name='Base Mainnet',exact=True).count()==1
+    assert p.get_by_role('link',name='Base Sepolia',exact=True).count()==1
+    go('1/')
+    has('Mainnet uses real assets')
+    assert p.locator('.faucet-card').count()==0
+    go('faucets/')
+    assert p.locator('[data-faucet-chain]').count()==9
+    assert p.locator('.faucet-card').count()==10
+    has('Free with conditions')
+    go('networks/')
+    if os.getenv('PREVIEW'):
+        for width,height,file in [(1440,960,'directory-desktop'),(390,844,'directory-mobile')]:
+            p.set_viewport_size(dict(width=width,height=height))
+            go('networks/')
+            p.screenshot(path='docs/'+file+'.png',full_page=False)
+    p.set_viewport_size(dict(width=390,height=844))
     p.get_by_label('Global search').fill('consensus')
     assert p.locator('.search a').count()>1
     go('chapter-1/')
@@ -104,6 +137,17 @@ with sync_playwright() as pw:
     has('mismatch')
     click('Check RPC')
     assert calls==['eth_chainId']
+    go('42161/')
+    def rpc_arb(route):
+        assert route.request.post_data_json['method']=='eth_chainId'
+        route.fulfill(json={'id':1,'jsonrpc':'2.0','result':'0xa4b1'},headers={'Access-Control-Allow-Origin':'*'})
+    p.route('https://arb1.arbitrum.io/rpc',rpc_arb)
+    click('Check RPC')
+    has('Chain ID 42161 matched')
+    go('80002/')
+    p.route('https://polygon-amoy.drpc.org/**',lambda route: route.abort())
+    click('Check RPC')
+    has('Unavailable')
     assert not errors,errors
     print('7 exercises, passport, RPC mismatch and cache passed')
     browser.close()

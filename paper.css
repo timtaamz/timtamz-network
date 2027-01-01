@@ -508,3 +508,28 @@ footer {
     transition: none !important;
   }
 }
+
+/* Network directory: paired notebook pages and clear asset-type badges. */
+.network-groups { display: grid; gap: 24px; }
+.network-group-title { color: #315d80; margin: 14px 0 8px; }
+.network-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.network-card-head { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.network-initial { display: inline-grid; place-items: center; min-width: 54px; height: 50px; padding: 6px; border: 2px solid #284660; border-radius: 10px; color: #244763; background: #dceaf5; font-weight: 900; font-size: 16px; box-shadow: 2px 2px 0 #284660; }
+.network-badge { display: inline-block; border: 1px solid #637e95; border-radius: 5px; padding: 3px 7px; font-size: 12px; font-weight: 800; }
+.network-badge.testnet,.network-warning.testnet { background: #fff0a7; color: #594300; border-color: #9b7c23; }
+.network-badge.mainnet,.network-warning.mainnet { background: #dceaf5; color: #244763; border-color: #416681; }
+.network-warning { border: 1.5px solid; border-radius: 7px; padding: 10px; font-weight: 700; }
+.network-card { min-width: 0; overflow-wrap: anywhere; }
+.network-table-wrap { max-width: 100%; overflow-x: auto; }
+.network-table { width: 100%; min-width: 580px; }
+.network-group-row th { background: #dfebf5; color: #284663; text-align: left; }
+.faucet-cards { display: grid; gap: 12px; }
+.faucet-card { min-width: 0; border: 1px solid #cad8e1; border-radius: 8px; padding: 14px; overflow-wrap: anywhere; }
+.faucet-facts { display: grid; gap: 6px; }
+.faucet-facts div { display: grid; grid-template-columns: minmax(105px, .35fr) minmax(0, 1fr); gap: 8px; border-bottom: 1px dashed #cbd6df; padding: 4px 0; }
+.faucet-facts dt { font-weight: 700; }
+.faucet-facts dd { margin: 0; }
+@media(max-width:720px) { .network-pair { grid-template-columns: minmax(0,1fr); } .network-card .field { overflow-wrap: anywhere; } .network-table-wrap { width: 100%; } }
+
+.comparison-note { margin-top: 14px; border-top: 1px dashed #637e95; padding-top: 8px; }
+.comparison-summary { color: #355d80; margin: 6px 0 8px; }
