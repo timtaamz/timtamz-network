@@ -1,8 +1,8 @@
 import Head from "next/head";
 import { useState, useEffect } from "react";
-import { lessons, terms, security } from "../lessons";
-import { Directory, Faucets, nets, toggle } from "../network";
-import { Lab, labs } from "../labs";
+import { lessons, terms, security } from "../data/lessons";
+import { Directory, Faucets, nets, toggle } from "../components/network";
+import { Lab, labs } from "../components/labs";
 const nav = {
   "": "Home",
   learn: "Learn",
