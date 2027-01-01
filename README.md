@@ -201,4 +201,4 @@ The static export contains **36 pages** excluding the error page. The seven labs
 
 ## 13. License and credits
 
-The code is available under the [MIT License](./LICENSE). Timtamz artwork belongs to its owner. Network badges use generic text initials. Nunito and Caveat are distributed through Fontsource under their respective [Nunito](./public/Nunito-LICENSE.txt) and [Caveat](./public/Caveat-LICENSE.txt) licenses.
+The code is available under the [Timtamz License](./LICENSE). Timtamz artwork belongs to its owner. Network badges use generic text initials. Nunito and Caveat are distributed through Fontsource under their respective [Nunito](./public/Nunito-LICENSE.txt) and [Caveat](./public/Caveat-LICENSE.txt) licenses.
