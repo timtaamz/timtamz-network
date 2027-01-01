@@ -1,4 +1,4 @@
 module.exports = {
-  content: ["./pages/*.tsx", "./*.tsx"],
+  content: ["./src/**/*.tsx"],
   corePlugins: { preflight: false },
 };
