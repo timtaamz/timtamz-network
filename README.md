@@ -198,8 +198,8 @@ On Windows, the equivalent preview command is `py -m http.server 3000 --bind 127
 | Script | Runs | Purpose |
 | --- | --- | --- |
 | `npm run dev` | `next dev` | Start the development server |
-| `npm run build` | `node seo.mjs && next build` | Generate search metadata and export static pages to `out/` |
-| `npm test` | `python tests.py` | Run the Chromium suite against an existing build |
+| `npm run build` | `node scripts/seo.mjs && next build` | Generate search metadata and export static pages to `out/` |
+| `npm test` | `python tests/tests.py` | Run the Chromium suite against an existing build |
 
 ### Browser tests
 
@@ -219,24 +219,26 @@ RPC tests cover Base Sepolia mismatch and cache, Arbitrum One match, and Amoy en
 
 | Path | Responsibility |
 | --- | --- |
-| `pages/[[...slug]].tsx` | Static paths, navigation, search, quizzes, passport, notebook and import validation |
-| [lessons.ts](./lessons.ts) | Chapter content, glossary entries and primary reading links |
-| [labs.tsx](./labs.tsx) | Fictional exercises, interactive state and gas arithmetic |
-| [networks.json](./networks.json) | 17 chain-ID keyed network records, official sources, trust notes and documented faucet rules |
-| [network.tsx](./network.tsx) | Paired directory, detail pages, faucet lists and read-only RPC requests |
-| [paper.css](./paper.css) | Notebook layout, responsive styles, animation and reduced motion |
-| [seo.mjs](./seo.mjs) | Sitemap and robots generation |
+| `src/pages/[[...slug]].tsx` | Static paths, navigation, search, quizzes, passport, notebook and import validation |
+| [src/pages/_app.tsx](./src/pages/_app.tsx) | Global styles and local fonts |
+| [src/pages/_document.tsx](./src/pages/_document.tsx) | Global document structure and language |
+| [src/data/lessons.ts](./src/data/lessons.ts) | Chapter content, glossary entries and primary reading links |
+| [src/components/labs.tsx](./src/components/labs.tsx) | Fictional exercises, interactive state and gas arithmetic |
+| [src/data/networks.json](./src/data/networks.json) | 17 chain-ID keyed network records, official sources, trust notes and documented faucet rules |
+| [src/components/network.tsx](./src/components/network.tsx) | Paired directory, detail pages, faucet lists and read-only RPC requests |
+| [src/styles/paper.css](./src/styles/paper.css) | Notebook layout, responsive styles, animation and reduced motion |
+| [scripts/seo.mjs](./scripts/seo.mjs) | Sitemap and robots generation |
 | [next.config.js](./next.config.js) | Static export, trailing slashes and site origin |
-| [tests.py](./tests.py) | Playwright browser checks and optional preview capture |
+| [tests/tests.py](./tests/tests.py) | Playwright browser checks and optional preview capture |
 | [assets/](./assets/) | Animated notebook artwork for this README |
 | [docs/](./docs/) | Desktop and mobile screenshots |
 | [public/](./public/) | Site artwork, icons, social cover and font licenses |
 
 ## Maintenance
 
-- **Add a route.** Register its title and rendering logic in the catch-all page. Add navigation where appropriate, update `seo.mjs` and adjust the route-count assertion in `tests.py`. Check direct navigation and search after rebuilding.
-- **Add or reorder a chapter.** Follow the tuple layout in `lessons.ts` and check the lab index, source and glossary link. Grading alternates between the first and second answer by chapter position. Review the score array, import validation, progress totals, recommendations, next-page links and sitemap count. Plan how existing backups will map to the new order.
-- **Change a network record.** Verify ID, currency, RPC and explorer against the network-specific official documentation. Update networks.json, tests and the table above; keep the Base Sepolia passport scoped to Base. Refresh the editorial timestamp only after checking the source.
+- **Add a route.** Register its title and rendering logic in `src/pages/[[...slug]].tsx`. Add navigation where appropriate, update `scripts/seo.mjs` and adjust the route-count assertion in `tests/tests.py`. Check direct navigation and search after rebuilding.
+- **Add or reorder a chapter.** Follow the tuple layout in `src/data/lessons.ts` and check the lab index, source and glossary link. Grading alternates between the first and second answer by chapter position. Review the score array, import validation, progress totals, recommendations, next-page links and sitemap count. Plan how existing backups will map to the new order.
+- **Change a network record.** Verify ID, currency, RPC and explorer against the network-specific official documentation. Update `src/data/networks.json`, tests and the table above; keep the Base Sepolia passport scoped to Base. Refresh the editorial timestamp only after checking the source.
 - **Update faucet eligibility.** Compare the network documentation with the specific faucet provider page. Date the review and flag stale or uncertain details. Published rules alone do not confirm that claims are available.
 
 ## More from Timtamz
