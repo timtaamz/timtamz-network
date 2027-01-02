@@ -1,4 +1,7 @@
-<img src="./assets/notebook.svg?v=2" width="100%" alt="Timtamz — Trying things. Breaking things. Learning things." />
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/timtamz-network-guide.png">
+  <img src="./assets/timtamz-network-guide-lite.webp" width="100%" alt="Timtamz">
+</picture>
 
 # Timtamz Network Guide
 
