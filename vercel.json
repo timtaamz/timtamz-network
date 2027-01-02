@@ -1,11 +1,31 @@
 {
   "framework": null,
   "buildCommand": null,
-  "outputDirectory": ".",
+  "outputDirectory": "public",
   "rewrites": [
     {
+      "source": "/networks/",
+      "destination": "/legacy/networks/index.html"
+    },
+    {
+      "source": "/faucets/",
+      "destination": "/legacy/faucets/index.html"
+    },
+    {
+      "source": "/learn/",
+      "destination": "/legacy/learn/index.html"
+    },
+    {
+      "source": "/robots.txt",
+      "destination": "/legacy/robots.txt"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/legacy/sitemap.xml"
+    },
+    {
       "source": "/(.*)",
-      "destination": "/index.html"
+      "destination": "/legacy/index.html"
     }
   ],
   "headers": [
