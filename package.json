@@ -14,8 +14,21 @@
     "typescript": "^5.9.3"
   },
   "scripts": {
-    "build": "node scripts/seo.mjs && next build",
+    "build": "node src/tools/seo.mjs && next build",
     "dev": "next dev",
-    "test": "python tests/tests.py"
+    "test": "python3 src/tools/tests.py"
+  },
+  "postcss": {
+    "plugins": {
+      "tailwindcss": {
+        "content": [
+          "./src/**/*.tsx"
+        ],
+        "corePlugins": {
+          "preflight": false
+        }
+      },
+      "autoprefixer": {}
+    }
   }
 }
