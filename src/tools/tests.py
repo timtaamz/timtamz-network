@@ -1,7 +1,7 @@
 import os, shutil, threading, http.server, functools, json
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent.parent
 OUT = ROOT / "out"
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
@@ -57,12 +57,12 @@ with sync_playwright() as pw:
         assert p.evaluate("""async()=> {const imgs=Array.from(document.querySelectorAll('link[rel*=icon]'));return imgs.length===3 && (await Promise.all(imgs.map(async l=>{let i=new Image();i.src=l.href;await i.decode();return i.width===parseInt(l.sizes.value)}))).every(Boolean)}""")
         geometry=assert_layout(width)
         print(f"Home {width}px: {json.dumps(geometry)}")
-        if os.getenv('PREVIEW') and file: p.screenshot(path=str(ROOT / 'docs' / (file + '.png')),full_page=False)
+        if os.getenv('PREVIEW') and file: p.screenshot(path=str(ROOT / 'public/assets/docs' / (file + '.png')),full_page=False)
     click('Menu')
     assert p.locator('nav').is_visible()
     assert_layout(390)
     paths=list(OUT.rglob('index.html'))
-    paths=[x for x in paths if x.parent.name!='404']
+    paths=[x for x in paths if x.parent.name!='404' and 'legacy' not in x.parts]
     assert len(paths)==36
     for width,height in [(2560,1080),(1920,1080),(390,844)]:
         p.set_viewport_size(dict(width=width,height=height))
@@ -133,7 +133,7 @@ with sync_playwright() as pw:
         for width,height,file in [(2560,1080,'directory-desktop'),(390,844,'directory-mobile')]:
             p.set_viewport_size(dict(width=width,height=height))
             go('networks/')
-            p.screenshot(path=str(ROOT / 'docs' / (file + '.png')),full_page=False)
+            p.screenshot(path=str(ROOT / 'public/assets/docs' / (file + '.png')),full_page=False)
     p.set_viewport_size(dict(width=390,height=844))
     p.get_by_label('Global search').fill('consensus')
     assert p.locator('.search a').count()>1
