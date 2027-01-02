@@ -187,7 +187,7 @@ The static export contains **36 pages** excluding the error page. The seven labs
 | [scripts/seo.mjs](./scripts/seo.mjs) | Sitemap and robots generation |
 | [next.config.js](./next.config.js) | Static export, trailing slashes and site origin |
 | [tests/tests.py](./tests/tests.py) | Playwright browser checks and optional preview capture |
-| [assets/](./assets/) | Animated notebook artwork for this README |
+| [assets/](./assets/) | README hero artwork, plus the legacy static site CSS, JS, fonts and images in css/, js/, fonts/ and img/ |
 | [docs/](./docs/) | Desktop and mobile screenshots |
 | [public/](./public/) | Site artwork, icons, social cover and font licenses |
 
