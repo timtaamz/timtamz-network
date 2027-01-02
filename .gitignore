@@ -6,3 +6,4 @@ public/sitemap.xml
 public/robots.txt
 .env*
 .vercel/
+next-env.d.ts
