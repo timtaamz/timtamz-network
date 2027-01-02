@@ -1,9 +1,10 @@
 @import url("/type.css");
-:root{--sage:#47634e;--blue:#395d48;--tt-sheet:#fffdf6;--tt-leaf:#e2ead9}
-@supports ((mask-image:url("portrait-mask.png")) or (-webkit-mask-image:url("portrait-mask.png"))){.hero .art img{border:none!important;outline:none!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;object-fit:contain;aspect-ratio:1;-webkit-mask:url("portrait-mask.png") center/contain no-repeat;mask:url("portrait-mask.png") center/contain no-repeat}}
-.art img{bottom:6%;width:68%;left:16%}.hero h1 em{color:#395f45}.bar .brand{gap:6px}.hero svg path:first-child{fill:#d4e3c9}.hero .primary{background:#365a42;color:white}.hero .row{flex-wrap:wrap}
+:root{--sage:#4b4339;--blue:#4b4339;--tt-sheet:#fffdf6;--tt-leaf:#f3ecdb}
+
+.art img{bottom:6%;width:68%;left:16%}.hero h1 em{color:#4b4339}.bar .brand{gap:6px}.hero svg path:first-child{fill:#e8deca}.hero .primary{background:#35312d;color:white}.hero .row{flex-wrap:wrap}
 :focus-visible{outline:3px solid #b87d24;outline-offset:4px}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
 html,body{overflow-x:hidden}
 img,svg{max-width:100%}
 @media(max-width:720px){.hero h1{font-size:clamp(30px,9vw,40px);overflow-wrap:break-word}.hero p{overflow-wrap:break-word}.bar{flex-wrap:wrap}.search{min-width:0}}
