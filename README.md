@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/timtamz-network-guide.png">
-  <img src="./assets/timtamz-network-guide-lite.webp" width="100%" alt="Timtamz">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./public/assets/timtamz-network-guide.png">
+  <img src="./public/assets/timtamz-network-guide-lite.webp" width="100%" alt="Timtamz">
 </picture>
 
 # Timtamz Network Guide
@@ -29,8 +29,8 @@ The [Base Sepolia Passport](https://timtamz-network.vercel.app/passport/) combin
 <table>
   <tr><th width="76%">Desktop</th><th width="24%">Mobile</th></tr>
   <tr>
-    <td valign="top"><img src="./docs/desktop.png" width="100%" alt="Desktop guide homepage with notebook navigation and hero" /></td>
-    <td valign="top"><img src="./docs/mobile.png" width="100%" alt="Mobile guide homepage with compact menu" /></td>
+    <td valign="top"><img src="./public/assets/docs/desktop.png" width="100%" alt="Desktop guide homepage with notebook navigation and hero" /></td>
+    <td valign="top"><img src="./public/assets/docs/mobile.png" width="100%" alt="Mobile guide homepage with compact menu" /></td>
   </tr>
 </table>
 
@@ -138,9 +138,9 @@ Published provider information reviewed 2027-01-01. No claims were attempted and
 
 GIWA designated faucet page could not be reviewed directly, so only reviewed alternatives are listed. Unknown conditions are not inferred. Provider requirements can change.
 
-![Network directory desktop](docs/directory-desktop.png)
+![Network directory desktop](public/assets/docs/directory-desktop.png)
 
-![Network directory mobile](docs/directory-mobile.png)
+![Network directory mobile](public/assets/docs/directory-mobile.png)
 
 ## 8. My Notebook and privacy
 
@@ -184,16 +184,16 @@ The static export contains **36 pages** excluding the error page. The seven labs
 | [src/data/networks.json](./src/data/networks.json) | 17 chain-ID keyed network records, official sources, trust notes and documented faucet rules |
 | [src/components/network.tsx](./src/components/network.tsx) | Paired directory, detail pages, faucet lists and read-only RPC requests |
 | [src/styles/paper.css](./src/styles/paper.css) | Notebook layout, responsive styles, animation and reduced motion |
-| [scripts/seo.mjs](./scripts/seo.mjs) | Sitemap and robots generation |
+| [src/tools/seo.mjs](./src/tools/seo.mjs) | Sitemap and robots generation |
 | [next.config.js](./next.config.js) | Static export, trailing slashes and site origin |
-| [tests/tests.py](./tests/tests.py) | Playwright browser checks and optional preview capture |
+| [src/tools/tests.py](./src/tools/tests.py) | Playwright browser checks and optional preview capture |
 | [assets/](./assets/) | README hero artwork, plus the legacy static site CSS, JS, fonts and images in css/, js/, fonts/ and img/ |
-| [docs/](./docs/) | Desktop and mobile screenshots |
+| [docs/](./public/assets/docs/) | Legacy static pages kept for reference |
 | [public/](./public/) | Site artwork, icons, social cover and font licenses |
 
 ## 11. Maintenance
 
-- **Add a route.** Register its title and rendering logic in `src/pages/[[...slug]].tsx`. Add navigation where appropriate, update `scripts/seo.mjs` and adjust the route-count assertion in `tests/tests.py`. Check direct navigation and search after rebuilding.
+- **Add a route.** Register its title and rendering logic in `src/pages/[[...slug]].tsx`. Add navigation where appropriate, update `src/tools/seo.mjs` and adjust the route-count assertion in `src/tools/tests.py`. Check direct navigation and search after rebuilding.
 - **Add or reorder a chapter.** Follow the tuple layout in `src/data/lessons.ts` and check the lab index, source and glossary link. Grading alternates between the first and second answer by chapter position. Review the score array, import validation, progress totals, recommendations, next-page links and sitemap count. Plan how existing backups will map to the new order.
 - **Change a network record.** Verify ID, currency, RPC and explorer against the network-specific official documentation. Update `src/data/networks.json`, tests and the table above; keep the Base Sepolia passport scoped to Base. Refresh the editorial timestamp only after checking the source.
 - **Update faucet eligibility.** Compare the network documentation with the specific faucet provider page. Date the review and flag stale or uncertain details. Published rules alone do not confirm that claims are available.
@@ -204,4 +204,4 @@ The static export contains **36 pages** excluding the error page. The seven labs
 
 ## 13. License and credits
 
-The code is available under the [Timtamz License](./LICENSE). Timtamz artwork belongs to its owner. Network badges use generic text initials. Nunito and Caveat are distributed through Fontsource under their respective [Nunito](./public/Nunito-LICENSE.txt) and [Caveat](./public/Caveat-LICENSE.txt) licenses.
+The code is available under the [Timtamz License](./.github/LICENSE). Timtamz artwork belongs to its owner. Network badges use generic text initials. Nunito and Caveat are distributed through Fontsource under their respective [Nunito](./public/Nunito-LICENSE.txt) and [Caveat](./public/Caveat-LICENSE.txt) licenses.
