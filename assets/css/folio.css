@@ -1,4 +1,4 @@
-@import url("/type.css");
+@import url(\"assets/css/type.css\");
 :root{--canvas:#f7f2e6;--stock:#fffdf6;--coal:#242221;--warm:#554e44;--rule-fine:#d6cbb7;--amber:#e9b658;--honey:#f9d780;--graph:linear-gradient(#5a4d3514 1px,transparent 1px),linear-gradient(90deg,#5a4d3514 1px,transparent 1px);--soft:0 2px 1px #30241213,0 6px 16px #36251309;--pressed:2px 3px 0 var(--coal);--headline:Fredoka,'DM Sans',sans-serif;--copy:'DM Sans',system-ui,sans-serif}
 :root:not([data-theme=dark]):not(.dark){--ink:var(--coal);--blue:#453d31;--muted:#655b4c;--paper:var(--stock);--sheet:var(--stock);--yellow:var(--honey);--fog:#f3e9cf}
 :root:not([data-theme=dark]):not(.dark) body:not(.dark){background-color:var(--canvas);background-image:var(--graph);background-size:26px 26px;color:var(--coal)}
