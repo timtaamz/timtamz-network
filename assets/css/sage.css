@@ -1,4 +1,4 @@
-@import url("/type.css");
+@import url(\"assets/css/type.css\");
 :root{--sage:#4b4339;--blue:#4b4339;--tt-sheet:#fffdf6;--tt-leaf:#f3ecdb}
 
 .art img{bottom:6%;width:68%;left:16%}.hero h1 em{color:#4b4339}.bar .brand{gap:6px}.hero svg path:first-child{fill:#e8deca}.hero .primary{background:#35312d;color:white}.hero .row{flex-wrap:wrap}
